@@ -1,0 +1,149 @@
+
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+
+  /* PRINTWORKS brand colours */
+  --pink: #f414a8;
+  --pink-dark: #d90091;
+  --cyan: #51d9de;
+  --cyan-dark: #20c6ce;
+
+  /* Brand gradients */
+  --brand-gradient: linear-gradient(
+          90deg,
+          var(--pink) 0%,
+          #c94acb 50%,
+          var(--cyan) 100%
+  );
+
+  --brand-gradient-vertical: linear-gradient(
+          180deg,
+          var(--pink),
+          var(--cyan)
+  );
+
+  /* Borders and surfaces */
+  --border: #e5e5e5;
+  --muted: #777777;
+  --surface: #fafafa;
+
+  /* Effects */
+  --pink-glow: 0 5px 18px rgba(244, 20, 168, 0.18);
+  --cyan-glow: 0 5px 18px rgba(81, 217, 222, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plex-mono), monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--pink);
+  color: #ffffff;
+}
+
+/* PRINTWORKS brand utilities */
+
+.brand-gradient {
+  background: var(--brand-gradient);
+}
+
+.brand-gradient-text {
+  background: var(--brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.brand-divider {
+  height: 2px;
+  width: 100%;
+  background: var(--brand-gradient);
+}
+
+.brand-pink {
+  color: var(--pink);
+}
+
+.brand-cyan {
+  color: var(--cyan-dark);
+}
+
+.brand-border {
+  border: 1px solid transparent;
+  background:
+          linear-gradient(#ffffff, #ffffff) padding-box,
+          var(--brand-gradient) border-box;
+}
+
+.brand-button {
+  background: var(--pink);
+  color: #ffffff;
+  border: 1px solid var(--pink);
+  transition:
+          background 180ms ease,
+          box-shadow 180ms ease,
+          transform 180ms ease;
+}
+
+.brand-button:hover {
+  background: var(--pink-dark);
+  box-shadow: var(--pink-glow);
+}
+
+.brand-button:active {
+  transform: scale(0.98);
+}
+
+.brand-outline-button {
+  background: #ffffff;
+  border: 1px solid var(--cyan);
+  color: #000000;
+  transition: background 180ms ease;
+}
+
+.brand-outline-button:hover {
+  background: rgba(81, 217, 222, 0.08);
+}
+
+/* Keyboard accessibility */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--cyan-dark);
+  outline-offset: 3px;
+}
