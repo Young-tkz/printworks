@@ -429,7 +429,7 @@ export default function NewProductForm({ product = null }) {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="rounded-lg bg-white px-6 py-3 font-semibold text-black disabled:opacity-50"
+                            className="rounded-lg bg-white px-6 py-3 font-semibold !text-black disabled:opacity-50"
                         >
                             {loading
                                 ? "Saving..."
